@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5ef">
-  <meta name="description" content="Review industrial electricity charges against a published tariff and model a shift out of peak hours.">
-  <title>UrjaLens | Electricity Bill Auditor</title>
+  <meta name="description" content="Audit Delhi industrial electricity charges against the DERC tariff and model savings from demand, power factor and load shifting.">
+  <title>UrjaLens | Delhi Electricity Bill Auditor</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -14,9 +14,9 @@
       <a class="brand" href="./" aria-label="UrjaLens home"><span class="brand-mark" aria-hidden="true">↯</span>Urja<span>Lens</span></a>
       <nav aria-label="Bill actions">
         <button type="button" class="link-button" id="manual">Manual entry</button>
-        <a class="link-button" href="#coverage">Tariff coverage <span aria-hidden="true">↘</span></a>
+        <a class="link-button" href="#coverage">Tariff coverage</a>
       </nav>
-      <span class="privacy-pill"><span aria-hidden="true"></span> Local processing</span>
+      <span class="privacy-pill"><span aria-hidden="true"></span> Local bill processing</span>
     </div>
   </header>
 
@@ -25,23 +25,20 @@
       <div class="hero-copy">
         <p class="kicker"><span aria-hidden="true"></span> ELECTRICITY BILL AUDITOR</p>
         <h1 id="title">Know what you’re<br class="wide-break"> billed for.</h1>
-        <p class="hero-description">Check industrial electricity charges against the published tariff and see what a shift away from peak hours could save.</p>
+        <p class="hero-description">Check your Delhi workshop’s electricity charges against the DERC tariff. See where the bill differs and what a change in demand or operating hours could save.</p>
         <div class="hero-actions">
           <button type="button" class="button primary" id="upload">Upload a bill <span aria-hidden="true">↑</span></button>
           <button type="button" class="button ghost" id="demo">Load demo</button>
         </div>
-        <p class="file-hint">PDF, JPG or PNG · Up to 10 MB</p>
+        <p class="file-hint">PDF, JPG or PNG · Up to 10 MB and four pages</p>
       </div>
       <div class="hero-signal" aria-hidden="true">
-        <div class="signal-orbit orbit-one"></div>
-        <div class="signal-orbit orbit-two"></div>
-        <div class="signal-orbit orbit-three"></div>
-        <div class="signal-orbit orbit-four"></div>
+        <div class="signal-orbit orbit-one"></div><div class="signal-orbit orbit-two"></div>
+        <div class="signal-orbit orbit-three"></div><div class="signal-orbit orbit-four"></div>
         <div class="signal-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-        <div class="signal-axis"></div>
-        <div class="signal-marker"><span></span><span></span></div>
+        <div class="signal-axis"></div><div class="signal-marker"><span></span><span></span></div>
       </div>
-      <div class="hero-scope"><span>SUPPORTED TARIFF</span><strong>MSEDCL LT V(B)</strong><small>Above 20 kW · FY 2026–27</small></div>
+      <div class="hero-scope"><span>SUPPORTED TARIFF</span><strong>Delhi · BRPL Industrial LT</strong><small>11–100 kVA · Standard supply</small></div>
     </section>
 
     <p id="activity" class="activity" role="status" hidden></p>
@@ -50,13 +47,12 @@
     <section class="workspace" aria-labelledby="workspace-title">
       <div class="section-head">
         <div>
-          <p class="kicker" id="audit-context"></p>
           <h2 id="workspace-title" tabindex="-1">Audit overview</h2>
           <p id="audit-period" class="muted"></p>
         </div>
         <div class="workspace-actions">
           <button type="button" class="button outline" id="review">Review inputs</button>
-          <button type="button" class="button secondary" id="export">Export JSON <span aria-hidden="true">↓</span></button>
+          <button type="button" class="button secondary" id="export" disabled>Export JSON <span aria-hidden="true">↓</span></button>
         </div>
       </div>
       <div id="report"></div>
@@ -64,52 +60,57 @@
 
     <section class="coverage" id="coverage" aria-labelledby="coverage-title">
       <div>
-        <p class="kicker"><span aria-hidden="true"></span> TARIFF COVERAGE</p>
         <h2 id="coverage-title">What this audit checks</h2>
-        <p>Maharashtra’s MSEDCL, LT V(B) general industry above 20 kW. Billing periods run from 1 April 2026 through 31 March 2027.</p>
+        <p>One full calendar month on BRPL’s standard LT industrial kVAh tariff. Coverage runs from October 2021 through the last completed calendar month before the December 2026 source check.</p>
       </div>
       <div>
-        <p>Energy, wheeling and billed-demand charges are checked individually. Taxes, fuel adjustments, subsidies, excess demand and the payable total are outside the calculation.</p>
-        <a id="source" target="_blank" rel="noopener noreferrer">View the MERC tariff table <span aria-hidden="true">↗</span></a>
+        <p>The audit covers base energy, fixed demand, excess demand and the published May–September ToD adjustment. Taxes, fuel and regulatory surcharges, subsidies and the amount payable need a separate review.</p>
+        <a href="https://www.bsesdelhi.com/web/brpl/currently-applicable-tariff-schedule" target="_blank" rel="noopener noreferrer">BRPL tariff schedule ↗</a>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <span>UrjaLens · Industrial electricity bills</span>
-    <a href="./urjalens-synthetic-bill.pdf" download>Download the synthetic demo bill <span aria-hidden="true">↓</span></a>
+    <span>UrjaLens · Delhi industrial electricity bills</span>
+    <a href="./urjalens-delhi-demo.pdf" download>Download the synthetic Delhi bill ↓</a>
+    <a href="./maharashtra.html">Maharashtra demo ↗</a>
   </footer>
 
   <dialog id="review-dialog" aria-labelledby="review-title">
     <div class="dialog-head">
-      <div><p class="kicker">BILL INPUTS</p><h2 id="review-title">Review the bill</h2></div>
+      <h2 id="review-title">Review the bill</h2>
       <button type="button" id="close-review" class="close-button" aria-label="Close bill review">×</button>
     </div>
-    <form id="bill-form" novalidate>
+    <form id="bill-form">
       <div class="dialog-body">
-        <p id="review-note" class="form-note"></p>
+        <p id="review-note" class="form-note">Enter the printed amounts and meter values. Keep optional fields blank when the bill does not show them.</p>
         <p id="form-error" class="form-alert" role="alert" hidden></p>
         <fieldset>
           <legend>Account and billing period</legend>
           <div class="form-grid" id="account-fields"></div>
-          <div id="eligibility"></div>
         </fieldset>
         <fieldset>
-          <legend>Metered values and printed charges</legend>
+          <legend>Meter readings and printed charges</legend>
           <div class="form-grid" id="charge-fields"></div>
         </fieldset>
-        <details id="tod-inputs">
-          <summary>Time-of-day data <span class="muted">Optional</span></summary>
-          <p class="muted">Enter the four quantities and the signed daytime and peak adjustments from the ToD table.</p>
+        <details>
+          <summary>Time-of-day readings and load shift</summary>
+          <p class="muted">May–September. Add both peak slots together. Enter the net signed ToD amount and the kVAh you could shift.</p>
           <div class="form-grid" id="tod-fields"></div>
         </details>
+        <details>
+          <summary>Demand, power factor and emissions</summary>
+          <p class="muted">Use the previous 12 monthly peaks for demand and measured active load with lagging power factor for compensation.</p>
+          <div class="form-grid" id="scenario-fields"></div>
+        </details>
+        <label class="field confirm"><input type="checkbox" id="reviewed" required> I checked the values and confirmed a standard BRPL LT industrial kVAh bill with demand in kVA for one full calendar month.</label>
       </div>
       <div class="dialog-actions">
         <button type="button" id="dismiss-review" class="button outline">Back</button>
-        <button type="submit" class="button secondary">Run audit <span aria-hidden="true">→</span></button>
+        <button type="submit" id="run" class="button secondary">Run audit <span aria-hidden="true">→</span></button>
       </div>
     </form>
   </dialog>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/delhi.js"></script>
 </body>
 </html>

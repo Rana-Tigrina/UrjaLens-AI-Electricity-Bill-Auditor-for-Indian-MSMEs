@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /Body 4 0 R /Bold 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1762 >>
+stream
+0.10 0.23 0.18 rg 0 680 612 112 re f
+1 1 1 rg
+BT /Bold 24 Tf 44 750 Td (UrjaLens | Sample electricity bill) Tj ET
+BT /Body 13 Tf 44 722 Td (Synthetic workshop account for demonstrating the audit.) Tj ET
+BT /Body 11 Tf 44 702 Td (Demonstration only. No payment is due.) Tj ET
+0.92 0.95 0.88 rg 44 640 524 23 re f
+0.10 0.22 0.17 rg
+BT /Bold 11 Tf 53 648 Td (Delhi account and billing period) Tj ET
+BT /Body 12 Tf 54 620 Td (Utility: BRPL) Tj ET
+BT /Body 12 Tf 54 600 Td (Tariff: Industrial LT) Tj ET
+BT /Body 12 Tf 54 580 Td (Billing Start: 2026-08-01) Tj ET
+BT /Body 12 Tf 54 560 Td (Billing End: 2026-08-31) Tj ET
+0.92 0.95 0.88 rg 44 515 524 23 re f
+0.10 0.22 0.17 rg
+BT /Bold 11 Tf 53 523 Td (Metered energy and printed charges) Tj ET
+BT /Body 12 Tf 54 495 Td (Metered Energy: 4200 kVAh) Tj ET
+BT /Body 12 Tf 54 475 Td (Grid Import: 3500 kWh) Tj ET
+BT /Body 12 Tf 54 455 Td (Sanctioned Load: 75 kVA) Tj ET
+BT /Body 12 Tf 54 435 Td (Contract Demand: 60 kVA) Tj ET
+BT /Body 12 Tf 54 415 Td (Maximum Demand: 36 kVA) Tj ET
+BT /Body 12 Tf 54 395 Td (Energy Charges: INR 33300) Tj ET
+BT /Body 12 Tf 54 375 Td (Fixed Charges: INR 15000) Tj ET
+BT /Body 12 Tf 54 355 Td (Excess Demand Surcharge: INR 0) Tj ET
+0.92 0.95 0.88 rg 44 315 524 23 re f
+0.10 0.22 0.17 rg
+BT /Bold 11 Tf 53 323 Td (Summer time-of-day readings) Tj ET
+BT /Body 12 Tf 54 295 Td (Peak Energy: 1000 kVAh) Tj ET
+BT /Body 12 Tf 54 275 Td (Off-Peak Energy: 900 kVAh) Tj ET
+BT /Body 12 Tf 54 255 Td (Normal Energy: 2300 kVAh) Tj ET
+BT /Body 12 Tf 54 235 Td (Net ToD Adjustment: INR 155) Tj ET
+BT /Body 10 Tf 44 160 Td (The base energy charge contains an intentional discrepancy for the demo.) Tj ET
+BT /Body 10 Tf 44 142 Td (This document uses invented consumption and contains no customer data.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000255 00000 n 
+0000000325 00000 n 
+0000000400 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2213
+%%EOF

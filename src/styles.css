@@ -210,3 +210,15 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #aa4a26 
   .topbar nav { gap: 7px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+
+.delhi-stack { display: grid; gap: 10px; padding: 17px 18px; justify-items: start; }
+.delhi-stack article { width: 100%; border-top: 1px solid var(--line); padding-top: 9px; }
+.delhi-stack h4 { margin: 0 0 2px; font-size: .83rem; color: var(--muted); }
+.delhi-stack article strong { font-size: 1.25rem; }
+.delhi-stack p, .clause-list { font-size: .83rem; line-height: 1.55; }
+.delhi-stack article a { font-size: .73rem; }
+.delhi-followup { margin-top: 14px; }
+.clause-list { margin: 2px 0; padding-left: 19px; }
+.clause-list li + li { margin-top: 8px; }
+.delhi-stack textarea { width: 100%; padding: 10px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .85rem; resize: vertical; }
+.dialog-body details { margin-bottom: 15px; }

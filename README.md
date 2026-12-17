@@ -1,36 +1,45 @@
 # UrjaLens
 
-UrjaLens helps a small industrial business check three lines on an electricity bill and estimate the effect of moving some evening usage into the daytime tariff window. It is a browser application for **MSEDCL LT V(B) general industrial bills above 20 kW in FY 2026–27**.
+UrjaLens is an electricity bill auditor for Indian MSMEs. The main workflow supports **BSES Rajdhani Power Limited (BRPL) standard LT industrial kVAh bills in Delhi**. Upload a bill, check the extracted values, and compare supported charges with the DERC tariff. The original MSEDCL pilot remains available at `/maharashtra.html`.
 
 ## Run locally
 
-Use Node.js 22.12 or later, or Node.js 24 LTS.
+Requires Python 3.12 and Node.js 22.12 or newer. With [uv](https://docs.astral.sh/uv/):
 
 ```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
 npm ci
-npm run dev
+npm run build
+.venv/bin/python -m uvicorn urjalens.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open the local URL printed by the dev server. Use `npm test` for the test suite and `npm run build` to generate the deployable static site in `dist/`. Run `npm run preview` after building to view the production output locally.
+Open [UrjaLens](http://127.0.0.1:8000/) or the [API documentation](http://127.0.0.1:8000/docs). For frontend development, start `npm run dev` in another terminal while FastAPI runs on port 8000.
 
-## Walk through the demo
+Docling downloads public layout and OCR model files the first time it reads a document. Inference runs on the machine serving FastAPI. The application stores the uploaded file in a temporary directory for conversion and deletes it after the request. The browser review form may need manual entry for unclear fields or layouts outside the supported label patterns.
 
-1. Start with the synthetic workshop bill. The base energy charge shows a **₹750.00 difference**. The tool calculates ₹32,172.00 from 4,200 kVAh × ₹7.66 and compares it with the printed ₹32,922.00. Wheeling and demand match.
-2. Change **Energy to shift** from 300 to 600 kVAh. The modelled bill reduction goes from **₹919.20 to ₹1,838.40** using the two printed time-of-day adjustments. Demand and total energy stay constant.
-3. Download the [synthetic demo PDF](public/urjalens-synthetic-bill.pdf) from the footer and upload it back to see editable candidates with page evidence. Confirm the eligibility statement and run the audit. Export the result as JSON to inspect the reviewed inputs and arithmetic.
+Gemini is optional. Set `GEMINI_API_KEY` in the FastAPI process environment, restart the server and select **Explain with Gemini**. Set `GEMINI_MODEL` if your account uses a different model. The request contains public clause summaries. The audit, exact figures and draft remain available through the local workflow without a key.
 
-## Engineering decisions
+## Delhi demo
 
-- **Keep the bill on the device.** PDF text is read first. Scans and photos use English OCR in a browser worker. The worker and model are served from the app origin. Bills and audit state live in browser memory until the tab closes or reloads.
-- **Give the reviewer control over uncertain values.** Extraction proposes fields with short evidence snippets. Ambiguous candidates require review. For the published utility layout, billing period, tariff basis and applicable load may need manual confirmation, especially when load is printed in HP.
-- **Calculate each charge explicitly.** The tariff version controls eligibility. Integer arithmetic gives repeatable paise rounding, and each charge carries its own variance and source. [MERC tariff order, p. 95](https://www.mahadiscom.in/wp-content/uploads/2026/12/Rates-Order_75-of-2025_25032026.pdf#page=2)
-- **Use bill rates for the load-shift estimate.** The generic time-of-day table and MSEDCL’s example bill show different peak adjustments. The scenario takes the two rates as printed on that bill and checks that the four usage quantities reconcile. [MERC time-of-day table](https://test.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf#page=77) · [MSEDCL example bill](https://www.mahadiscom.in/wp-content/uploads/2026/12/ltip-2612-for-web.pdf#page=2)
+1. Load the synthetic August 2026 industrial bill. UrjaLens recomputes **₹32,550** in base energy charges from 4,200 kVAh at ₹7.75. The synthetic bill prints ₹33,300, a **₹750 difference**. Fixed demand and the supplied summer ToD amount reconcile.
+2. Open **Review inputs**. Model a 300 kVAh shift from peak to 04:00–10:00 for **₹930** in ToD savings, or to 10:00–14:00 at the normal energy rate for **₹465**. These are the published summer windows. [DERC tariff schedule, note 3](https://www.derc.gov.in/sites/default/files/Press%20Release%202022%20Eng%2030.09.2021.pdf#page=6)
+3. Review the separate contract-demand, power-factor and Scope 2 scenarios. The demo uses 12 monthly demand peaks, a measured 30 kW operating point and 3,500 kWh of active grid import. These scenarios have individual assumptions and can overlap.
+4. Review the clause references and download the editable CGRF draft for the overbilled line. Fill in the relevant particulars and attach the bill and calculation before filing. [DERC Forum and Ombudsman Regulations, regulation 29](https://www.derc.gov.in/sites/default/files/DERC-forum%20and%20Omb%20regs%202024.pdf#page=23)
+5. Download the [synthetic Delhi bill](public/urjalens-delhi-demo.pdf), upload it, check the page evidence and run the audit. Enter scenario inputs separately when they are unavailable on the bill.
 
-The release covers base energy, wheeling and billed-demand charges. Tariff eligibility and the arithmetic are scoped to an ordinary monthly bill. The demand-floor calculation, special metering arrangements, taxes, subsidies and the payable total are outside that scope. A bill-based estimate still needs a plant feasibility check before a shift changes.
+## Coverage and architecture
 
-## Project documents
+- **Deterministic tariff engine.** Python decimal arithmetic rounds each monetary line to integer paise. It covers base energy, fixed demand, excess-demand surcharge and the summer ToD adjustment. This profile accepts reviewed full calendar months from October 2021 through November 2026, sanctioned loads of 11–100 kVA, demand values in kVA and standard BRPL supply. Confirm the tariff version printed on the bill. Fuel adjustments, taxes, other surcharges, subsidies and payable totals have no comparison in this profile. [BRPL’s currently published schedule](https://www.bsesdelhi.com/web/brpl/currently-applicable-tariff-schedule) · [DERC Supply Code](https://www.derc.gov.in/gazettenotifications/delhi-electricity-regulatory-commission-supply-code-and-performance-standards)
+- **Operational estimates.** Contract demand uses the observed peak plus 15% scenario headroom and the 60% regulatory floor. The PF model estimates an indicative kVAr requirement from measured kW and lagging PF. A separate energy scenario holds kWh constant and calculates kVAh at a target average billing PF. The Scope 2 estimate applies CEA’s FY 2023–24 grid intensity to imported kWh as a historical proxy. [Electrical Installation Guide](https://www.electrical-installation.org/enwiki/How_to_determine_the_optimum_level_of_compensation%3F) · [CEA Annual Report 2024–25, §2.11.1](https://www.cea.nic.in/api/dashboardReports/view-pdf/en/62d073ce-f773-469e-acc7-366113cbbd5f#page=28)
+- **Cited explanations.** LangGraph runs calculation, ChromaDB retrieval and report assembly. The local index embeds a curated corpus of authoritative rule summaries. The app attaches source links and assembles the grievance draft directly from the calculated findings. Gemini can rewrite the retrieved rule explanations on request.
 
-- [Product requirements](docs/PRD.md)
-- [System requirements and technical specification](docs/REQUIREMENTS.md)
+## Tests
 
-The demo bill can be regenerated with `node scripts/generate-demo-bill.js`. Tests cover the public reference arithmetic, the synthetic discrepancy, decimal rounding, tariff eligibility, slot reconciliation and field extraction with ambiguous and split rows.
+```sh
+npm test
+.venv/bin/python -m unittest discover -s test -p 'test_*.py'
+npm run build
+```
+
+Regenerate the Delhi fixture with `node scripts/generate-demo-bill.js --delhi`. The [product requirements](docs/PRD.md) and [system requirements](docs/REQUIREMENTS.md) describe the original Maharashtra pilot.

@@ -1,5 +1,8 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { demoBill as bill } from '../src/demo.js';
+
+const delhi = process.argv.includes('--delhi');
+const delhiBill = delhi ? JSON.parse(readFileSync(new URL('../urjalens/demo.json', import.meta.url), 'utf8')) : null;
 
 const commands = [];
 const escape = value => String(value).replace(/[\\()]/g, '\\$&');
@@ -18,20 +21,43 @@ text(44, 750, 24, 'UrjaLens | Sample electricity bill', true);
 text(44, 722, 13, 'Synthetic workshop account for demonstrating the audit.');
 text(44, 702, 11, 'Demonstration only. No payment is due.');
 
-section(650, 'Connection and billing period', [
-  'Utility: ' + bill.utility, 'Tariff: ' + bill.category, 'Applicable Load: ' + bill.load + ' kW',
-  'Billing Unit: ' + bill.energyUnit, 'Billing Start: ' + bill.start, 'Billing End: ' + bill.end,
-]);
-section(492, 'Billed readings and component charges', [
-  'Billed Energy: ' + bill.units + ' kVAh', 'Billed Demand: ' + bill.demand + ' kVA',
-  'Energy Charges: INR ' + bill.energyCharge, 'Wheeling Charge: INR ' + bill.wheelingCharge,
-  'Demand Charges: INR ' + bill.demandCharge,
-]);
-section(350, 'Time-of-day readings and printed adjustments', [
-  'Night Energy: ' + bill.night + ' kVAh', 'Morning Energy: ' + bill.morning + ' kVAh',
-  'Daytime Energy: ' + bill.daytime + ' kVAh', 'Peak Energy: ' + bill.peak + ' kVAh',
-  'Daytime Adjustment: ' + bill.dayRate + ' INR/kVAh', 'Peak Adjustment: ' + bill.peakRate + ' INR/kVAh',
-]);
+if (delhi) {
+  section(650, 'Delhi account and billing period', [
+    'Utility: ' + delhiBill.utility, 'Tariff: ' + delhiBill.category,
+    'Billing Start: ' + delhiBill.start, 'Billing End: ' + delhiBill.end,
+  ]);
+  section(525, 'Metered energy and printed charges', [
+    'Metered Energy: ' + delhiBill.total_kvah + ' kVAh',
+    'Grid Import: ' + delhiBill.import_kwh + ' kWh',
+    'Sanctioned Load: ' + delhiBill.sanctioned_kva + ' kVA',
+    'Contract Demand: ' + delhiBill.contract_kva + ' kVA',
+    'Maximum Demand: ' + delhiBill.measured_kva + ' kVA',
+    'Energy Charges: INR ' + delhiBill.billed_energy,
+    'Fixed Charges: INR ' + delhiBill.billed_fixed,
+    'Excess Demand Surcharge: INR ' + delhiBill.billed_excess,
+  ]);
+  section(325, 'Summer time-of-day readings', [
+    'Peak Energy: ' + delhiBill.peak_kvah + ' kVAh',
+    'Off-Peak Energy: ' + delhiBill.offpeak_kvah + ' kVAh',
+    'Normal Energy: ' + delhiBill.normal_kvah + ' kVAh',
+    'Net ToD Adjustment: INR ' + delhiBill.billed_tod,
+  ]);
+} else {
+  section(650, 'Connection and billing period', [
+    'Utility: ' + bill.utility, 'Tariff: ' + bill.category, 'Applicable Load: ' + bill.load + ' kW',
+    'Billing Unit: ' + bill.energyUnit, 'Billing Start: ' + bill.start, 'Billing End: ' + bill.end,
+  ]);
+  section(492, 'Billed readings and component charges', [
+    'Billed Energy: ' + bill.units + ' kVAh', 'Billed Demand: ' + bill.demand + ' kVA',
+    'Energy Charges: INR ' + bill.energyCharge, 'Wheeling Charge: INR ' + bill.wheelingCharge,
+    'Demand Charges: INR ' + bill.demandCharge,
+  ]);
+  section(350, 'Time-of-day readings and printed adjustments', [
+    'Night Energy: ' + bill.night + ' kVAh', 'Morning Energy: ' + bill.morning + ' kVAh',
+    'Daytime Energy: ' + bill.daytime + ' kVAh', 'Peak Energy: ' + bill.peak + ' kVAh',
+    'Daytime Adjustment: ' + bill.dayRate + ' INR/kVAh', 'Peak Adjustment: ' + bill.peakRate + ' INR/kVAh',
+  ]);
+}
 text(44, 160, 10, 'The base energy charge contains an intentional discrepancy for the demo.');
 text(44, 142, 10, 'This document uses invented consumption and contains no customer data.');
 
@@ -53,4 +79,4 @@ for (const [index, object] of objects.entries()) {
 const xref = Buffer.byteLength(pdf);
 pdf += 'xref\n0 ' + offsets.length + '\n' + offsets.join('') +
   'trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
-writeFileSync(new URL('../public/urjalens-synthetic-bill.pdf', import.meta.url), pdf);
+writeFileSync(new URL(delhi ? '../public/urjalens-delhi-demo.pdf' : '../public/urjalens-synthetic-bill.pdf', import.meta.url), pdf);

@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 
 /public/vendor/
+
+.venv/
+__pycache__/
