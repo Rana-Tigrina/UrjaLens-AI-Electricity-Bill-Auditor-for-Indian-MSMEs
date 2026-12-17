@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Review industrial electricity charges against a published tariff and model a shift out of peak hours.">
+  <title>UrjaLens | Electricity Bill Auditor</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="UrjaLens home"><span class="brand-mark" aria-hidden="true">↯</span>Urja<span>Lens</span></a>
+      <nav aria-label="Bill actions">
+        <button type="button" class="link-button" id="manual">Manual entry</button>
+        <a class="link-button" href="#coverage">Tariff coverage <span aria-hidden="true">↘</span></a>
+      </nav>
+      <span class="privacy-pill"><span aria-hidden="true"></span> Local processing</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker"><span aria-hidden="true"></span> ELECTRICITY BILL AUDITOR</p>
+        <h1 id="title">Know what you’re<br class="wide-break"> billed for.</h1>
+        <p class="hero-description">Check industrial electricity charges against the published tariff and see what a shift away from peak hours could save.</p>
+        <div class="hero-actions">
+          <button type="button" class="button primary" id="upload">Upload a bill <span aria-hidden="true">↑</span></button>
+          <button type="button" class="button ghost" id="demo">Load demo</button>
+        </div>
+        <p class="file-hint">PDF, JPG or PNG · Up to 10 MB</p>
+      </div>
+      <div class="hero-signal" aria-hidden="true">
+        <div class="signal-orbit orbit-one"></div>
+        <div class="signal-orbit orbit-two"></div>
+        <div class="signal-orbit orbit-three"></div>
+        <div class="signal-orbit orbit-four"></div>
+        <div class="signal-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="signal-axis"></div>
+        <div class="signal-marker"><span></span><span></span></div>
+      </div>
+      <div class="hero-scope"><span>SUPPORTED TARIFF</span><strong>MSEDCL LT V(B)</strong><small>Above 20 kW · FY 2026–27</small></div>
+    </section>
+
+    <p id="activity" class="activity" role="status" hidden></p>
+    <input id="bill-file" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" hidden>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" id="audit-context"></p>
+          <h2 id="workspace-title" tabindex="-1">Audit overview</h2>
+          <p id="audit-period" class="muted"></p>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" class="button outline" id="review">Review inputs</button>
+          <button type="button" class="button secondary" id="export">Export JSON <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <div id="report"></div>
+    </section>
+
+    <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+      <div>
+        <p class="kicker"><span aria-hidden="true"></span> TARIFF COVERAGE</p>
+        <h2 id="coverage-title">What this audit checks</h2>
+        <p>Maharashtra’s MSEDCL, LT V(B) general industry above 20 kW. Billing periods run from 1 April 2026 through 31 March 2027.</p>
+      </div>
+      <div>
+        <p>Energy, wheeling and billed-demand charges are checked individually. Taxes, fuel adjustments, subsidies, excess demand and the payable total are outside the calculation.</p>
+        <a id="source" target="_blank" rel="noopener noreferrer">View the MERC tariff table <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>UrjaLens · Industrial electricity bills</span>
+    <a href="./urjalens-synthetic-bill.pdf" download>Download the synthetic demo bill <span aria-hidden="true">↓</span></a>
+  </footer>
+
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-head">
+      <div><p class="kicker">BILL INPUTS</p><h2 id="review-title">Review the bill</h2></div>
+      <button type="button" id="close-review" class="close-button" aria-label="Close bill review">×</button>
+    </div>
+    <form id="bill-form" novalidate>
+      <div class="dialog-body">
+        <p id="review-note" class="form-note"></p>
+        <p id="form-error" class="form-alert" role="alert" hidden></p>
+        <fieldset>
+          <legend>Account and billing period</legend>
+          <div class="form-grid" id="account-fields"></div>
+          <div id="eligibility"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Metered values and printed charges</legend>
+          <div class="form-grid" id="charge-fields"></div>
+        </fieldset>
+        <details id="tod-inputs">
+          <summary>Time-of-day data <span class="muted">Optional</span></summary>
+          <p class="muted">Enter the four quantities and the signed daytime and peak adjustments from the ToD table.</p>
+          <div class="form-grid" id="tod-fields"></div>
+        </details>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="dismiss-review" class="button outline">Back</button>
+        <button type="submit" class="button secondary">Run audit <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
