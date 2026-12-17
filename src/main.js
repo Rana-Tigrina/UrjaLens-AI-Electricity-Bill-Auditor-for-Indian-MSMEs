@@ -18,13 +18,13 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'sh
 const currency = paise => moneyFormat.format(paise / 100);
 const quantity = milli => quantityFormat.format(milli / 1000);
 const signedCurrency = paise => paise > 0 ? '+' + currency(paise) : currency(paise);
-const rate = tenThousandths => '₹' + rateFormat.format(tenThousandths / 10000);
+const rate = tenThousandths => (tenThousandths < 0 ? '−₹' : '₹') + rateFormat.format(Math.abs(tenThousandths) / 10000);
 const date = iso => dateFormat.format(new Date(iso + 'T00:00:00Z'));
 
 const fieldGroups = [
   ['account-fields', [
     ['utility', 'Utility', [['MSEDCL', 'MSEDCL'], ['other', 'Other utility']]],
-    ['category', 'Tariff category', [['LT V(B)', 'LT V(B) general industry'], ['other', 'Other category']]],
+    ['category', 'Tariff category', [['LT V(B)', 'LT V(B) industry'], ['other', 'Other category']]],
     ['energyUnit', 'Billed energy unit', [['kVAh', 'kVAh'], ['kWh', 'kWh'], ['other', 'Other unit']]],
     ['load', 'Applicable load (kW)'],
     ['start', 'First billed day', 'date'],
@@ -279,7 +279,7 @@ function renderScenario() {
 
   function updateEstimate() {
     const calculation = estimateShift(basis, shift);
-    input.toggleAttribute('aria-invalid', Boolean(calculation.reason));
+    input.setAttribute('aria-invalid', String(Boolean(calculation.reason)));
     if (calculation.reason) {
       estimate.replaceChildren(element('p', 'field-error', calculation.reason));
       return;

@@ -43,7 +43,7 @@ h1, h2, h3, p { margin: 0; }
 .kicker { display: flex; align-items: center; gap: 8px; color: #4c6355; font-size: .72rem; font-weight: 750; letter-spacing: .115em; line-height: 1.3; }
 .hero .kicker { color: #ddedc3; }
 .hero .kicker span { background: #d1f18c; }
-.hero h1 { margin-top: 13px; font-size: clamp(2.7rem, 5.1vw, 4rem); font-weight: 700; line-height: .99; letter-spacing: -.07em; }
+.hero h1 { margin-top: 13px; font-size: clamp(2.7rem, 5.1vw, 4rem); font-weight: 650; line-height: .99; letter-spacing: -.07em; }
 .hero-description { max-width: 25rem; color: #e0ede3; margin-top: 16px; font-size: 1rem; line-height: 1.55; }
 .hero-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; min-height: 40px; border-radius: 9px; padding: 8px 14px; font-size: .86rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -87,7 +87,7 @@ h1, h2, h3, p { margin: 0; }
 .activity.warning { background: #fbeddc; border-color: #ead4b6; color: var(--alert); }
 .workspace { margin-top: 32px; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
-.section-head h2, .coverage h2, .dialog-head h2 { font-size: clamp(1.55rem, 2.9vw, 2.05rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 720; }
+.section-head h2, .coverage h2, .dialog-head h2 { font-size: clamp(1.55rem, 2.9vw, 2.05rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 650; }
 .section-head h2 { margin-top: 3px; }
 .section-head p.muted { margin-top: 5px; font-size: .83rem; }
 .workspace-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -101,7 +101,7 @@ h1, h2, h3, p { margin: 0; }
 .report-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .panel-head { padding: 17px 18px 14px; }
-.panel h3 { font-size: 1.08rem; font-weight: 750; letter-spacing: -.025em; }
+.panel h3 { font-size: 1.08rem; font-weight: 650; letter-spacing: -.025em; }
 .panel-head p { font-size: .83rem; margin-top: 3px; line-height: 1.45; }
 .charges table { border-collapse: collapse; width: 100%; text-align: left; font-size: .83rem; font-variant-numeric: tabular-nums; }
 .charges thead { background: #eef0e6; color: var(--muted); font-size: .76rem; }
