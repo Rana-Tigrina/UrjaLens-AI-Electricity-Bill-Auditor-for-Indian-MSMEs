@@ -2,7 +2,7 @@
 
 ## R1. Tariff eligibility and authority
 
-The first version represents the FY 2026–27 MSEDCL LT V Industry above 20 kW row for a general industrial connection. Use the distinct component rates from [MERC Case 75 of 2025, 25 March 2026, p. 95](https://www.mahadiscom.in/wp-content/uploads/2026/12/Rates-Order_75-of-2025_25032026.pdf#page=2): energy ₹7.66/kVAh, wheeling ₹1.52/kVAh, demand ₹420/kVA/month. The displayed aggregate in that table is rounded from underlying figures. Use the separately published component rates individually, as on the [utility's public example](https://www.mahadiscom.in/wp-content/uploads/2026/05/LTIP-2605-for-web.pdf#page=2).
+The first version represents the FY 2026–27 MSEDCL LT V Industry above 20 kW row for a general industrial connection. Use the distinct component rates from [MERC Case 75 of 2025, 25 March 2026, p. 95](https://www.mahadiscom.in/wp-content/uploads/2026/12/Rates-Order_75-of-2025_25032026.pdf#page=2): energy ₹7.66/kVAh, wheeling ₹1.52/kVAh, demand ₹420/kVA/month. The displayed aggregate in that table is rounded from underlying figures. Use the separately published component rates individually, as on the [utility's public example](https://www.mahadiscom.in/wp-content/uploads/2026/12/ltip-2612-for-web.pdf#page=2).
 
 Require the utility, category and kVAh basis to be confirmed. Require valid, ordered calendar dates in the same tariff version; the start is the first billed day and the end is inclusive. Restrict the first release to ordinary whole monthly cycles as confirmed by the reviewer. Coverage excludes mixed use, metering arrangements or tariff exceptions requiring their own rules.
 
@@ -32,7 +32,7 @@ Keep raw form strings until validation. Support plain decimals and correctly gro
 
 ## R4. Time-of-day scenario
 
-The [review order's generic ToD table, pp. 76–77](https://test.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf#page=77) lists a peak percentage that differs from the rate printed on [MSEDCL's public industrial example](https://www.mahadiscom.in/wp-content/uploads/2026/05/LTIP-2605-for-web.pdf#page=2). This version does not adjudicate the difference. The scenario uses the bill's two explicit rates, independently of the regulatory arithmetic, and makes this boundary visible.
+The [review order's generic ToD table, pp. 76–77](https://test.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf#page=77) lists a peak percentage that differs from the rate printed on [MSEDCL's public industrial example](https://www.mahadiscom.in/wp-content/uploads/2026/12/ltip-2612-for-web.pdf#page=2). This version does not adjudicate the difference. The scenario uses the bill's two explicit rates, independently of the regulatory arithmetic, and makes this boundary visible.
 
 Require all four standard slots (00–06, 06–09, 09–17, 17–24) to sum to the billed kVAh within 1 kVAh. Daytime must be cheaper than the peak slot. Treat a bill spanning the October or April seasonal change as ineligible for the estimate. Require move quantity between zero and peak slot kVAh inclusive. Calculate the modelled reduction as shifted kVAh × (peak adjustment − daytime adjustment), rounded once to paise. Keep total kVAh and demand constant. The result excludes taxes, operational costs and other bill adjustments, and does not assert that any equipment can be rescheduled. Do not annualise one bill by default.
 

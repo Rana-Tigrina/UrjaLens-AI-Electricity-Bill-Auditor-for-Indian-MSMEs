@@ -44,3 +44,24 @@ test('orders PDF text visually and preserves gutters between columns', () => {
     span('Demand', 40, 81, 41),
   ]), ['Billing details', 'Billed Demand | 23']);
 });
+
+test('handles the split ToD layout in the published December utility example', () => {
+  const result = extractFields([page([
+    'Tariff : xxxxxxxxxx 36 LT-V B II | PC-MR-ROUTE-SEQ : XXX',
+    'TOD Tariffs | Rate | Units | Demand | Charges | Incr Consump Rebate | -6583.50',
+    '00:00 Hrs - 06:00 Hrs | Debit Bill Adjustment | 0.00',
+    '0.0000 | 4964 | 89 | 0.00',
+    '06:00 Hrs - 09:00 Hrs',
+    '0.0000 | 1358 | 77 | 0.00',
+    '09:00 Hrs - 17:00 Hrs | Principal Arrears | -498.94',
+    '-1.9150 | 8401 | 104 | -16087.92',
+    '17:00 Hrs - 24:00 Hrs',
+    '1.9150 | 4593 | 99 | 8795.60',
+  ])]);
+  assert.deepEqual(result.values, {
+    category: 'LT V(B)', night: '4964', morning: '1358', daytime: '8401',
+    dayRate: '-1.915', peak: '4593', peakRate: '1.915',
+  });
+  assert.equal(result.evidence.dayRate.snippet, '09:00 Hrs - 17:00 Hrs | Rate -1.9150 | Units 8401');
+  assert.deepEqual(extractFields([page(['09:00 Hrs - 17:00 Hrs', '-1.9150 | 8401 | 104 | -16087.92'])]).values, {});
+});

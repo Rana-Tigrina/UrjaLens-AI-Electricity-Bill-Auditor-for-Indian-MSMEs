@@ -32,9 +32,12 @@ const slotRows = [
   ['daytime', '09:00', '17:00', 'dayRate'], ['peak', '17:00', '24:00', 'peakRate'],
 ].map(([key, start, end, rate]) => ({
   key, rate,
+  label: new RegExp('^(' + start + '(?:\\s*Hrs)?\\s*[-–]\\s*' + end + '(?:\\s*Hrs)?)(?:\\s*\\||$)', 'i'),
   regex: new RegExp('(?:^|\\|\\s*)(' + start + '(?:\\s*Hrs)?\\s*[-–]\\s*' + end +
     '(?:\\s*Hrs)?)\\s*[|:]?\\s*' + number + '\\s*(?:\\|\\s*|\\s+)' + number, 'i'),
 }));
+const slotHeader = /^TOD Tariffs?\s*\|\s*Rate\s*\|\s*Units\s*\|\s*Demand\s*\|\s*Charges\b/i;
+const slotValues = /^([+−-]?\d+\.\d{4})\s*\|\s*([\d,.]+)\s*\|\s*[\d,.]+\s*\|\s*[+−-]?[\d,]+\.\d{2}(?:\s*\||$)/;
 
 export function extractFields(pages) {
   const candidates = new Map();
@@ -45,14 +48,15 @@ export function extractFields(pages) {
   }
 
   for (const { page, method, lines } of pages) {
-    for (const raw of lines) {
-      const line = raw.normalize('NFKC').replace(/\s+/g, ' ').trim();
-      const pdfCells = line.replace(/\s*\|\s*/g, ' | ');
-      const tableText = line.replace(/\s*\|\s*/g, ' ');
-      const utility = line.match(/^(?:Utility\s*:\s*)?(MSEDCL|Mahavitaran|Maharashtra State Electricity Distribution (?:Co\.|Company))/i);
-      const category = pdfCells.match(/(?:^|\|\s*)(?:Tariff|Category)\s*[:|]?\s*(?:\d+\s+)?(LT\s*[-–]?\s*V\s*\(?\s*B\s*\)?)(?![a-z])/i);
-      const unit = line.match(/^(?:Billing|Energy) Unit\s*[:|]?\s*(kVAh)\b/i)
-        ?? line.match(/^Billed (?:Energy|Units)\s*[:|]?\s*[0-9,.]+\s*(kVAh)\b/i);
+    const rows = lines.map(line => line.normalize('NFKC').replace(/\s+/g, ' ').trim()
+      .replace(/\s*\|\s*/g, ' | '));
+    let slotHeaderIndex = -1;
+    for (const [index, pdfCells] of rows.entries()) {
+      const tableText = pdfCells.replace(/\s*\|\s*/g, ' ');
+      const utility = pdfCells.match(/^(?:Utility\s*:\s*)?(MSEDCL|Mahavitaran|Maharashtra State Electricity Distribution (?:Co\.|Company))/i);
+      const category = pdfCells.match(/(?:^|\|\s*)(?:Tariff|Category)\s*[:|]?\s*(?:[x*]{2,}\s+)?(?:\d+\s+)?(LT\s*[-–]?\s*V\s*\(?\s*B\s*\)?)(?![a-z])/i);
+      const unit = pdfCells.match(/^(?:Billing|Energy) Unit\s*[:|]?\s*(kVAh)\b/i)
+        ?? pdfCells.match(/^Billed (?:Energy|Units)\s*[:|]?\s*[0-9,.]+\s*(kVAh)\b/i);
       if (utility) add('utility', 'MSEDCL', utility[0], page, method);
       if (category) add('category', 'LT V(B)', category[0].trim(), page, method);
       if (unit) add('energyUnit', 'kVAh', unit[0], page, method);
@@ -74,13 +78,19 @@ export function extractFields(pages) {
         const parsed = scaled(match[2], decimals, { signed: key.endsWith('Rate') });
         if (parsed !== null) add(key, String(parsed / 10 ** decimals), match[0].trim(), page, method);
       }
-      for (const { key, rate, regex } of slotRows) {
-        const match = pdfCells.match(regex);
-        if (!match) continue;
-        const units = scaled(match[3], 3);
-        const adjustment = scaled(match[2], 4, { signed: true, limit: 100 });
-        if (units !== null) add(key, String(units / 1000), match[0].trim(), page, method);
-        if (rate && adjustment !== null) add(rate, String(adjustment / 10000), match[0].trim(), page, method);
+      if (slotHeader.test(pdfCells)) slotHeaderIndex = index;
+      for (const { key, rate, regex, label } of slotRows) {
+        const inline = pdfCells.match(regex);
+        const nearbyTable = slotHeaderIndex >= 0 && index - slotHeaderIndex <= 18;
+        const slot = nearbyTable && pdfCells.match(label);
+        const following = slot && rows[index + 1]?.match(slotValues);
+        if (!inline && !following) continue;
+        const [rateText, unitsText] = inline ? inline.slice(2) : following.slice(1);
+        const snippet = (inline ? inline[1] : slot[1]) + ' | Rate ' + rateText + ' | Units ' + unitsText;
+        const units = scaled(unitsText, 3);
+        const adjustment = scaled(rateText, 4, { signed: true, limit: 100 });
+        if (units !== null) add(key, String(units / 1000), snippet, page, method);
+        if (rate && adjustment !== null) add(rate, String(adjustment / 10000), snippet, page, method);
       }
     }
   }
