@@ -40,7 +40,7 @@ Require all four standard slots (00–06, 06–09, 09–17, 17–24) to sum to t
 
 Accept a single PDF, PNG or JPEG of up to 10 MB, with up to four PDF pages. Use native PDF text before OCR. Render pages without usable text and run English OCR locally. Limit image size used for OCR. Retain page/line evidence in memory. Use conservative layout and label matching. Reject conflicting values per field, and require explicit human review for every completed audit. Unreadable pages, encrypted PDFs and unfamiliar formats fall back to manual entry. Release old workers and document resources after processing. Ignore stale extraction results after a new session starts.
 
-Serve worker and OCR model assets from the application origin. Keep source data in memory and export only on user action. Exclude source document bytes and filenames from exports. Include snippets relevant to reviewed audit fields only. Use DOM text nodes for extracted values and disable PDF evaluation support. Treat extensions, file signatures and worker output as untrusted input.
+Serve worker and OCR model assets from the application origin. Keep source data in memory and export only on user action. Exclude source document bytes and filenames from exports. Include snippets relevant to reviewed audit fields only. Use DOM text nodes for extracted values. PDF files are read for text or rasterised to a canvas without building an interactive PDF viewer. Treat extensions, file signatures and worker output as untrusted input.
 
 ## R6. Architecture and report contract
 
