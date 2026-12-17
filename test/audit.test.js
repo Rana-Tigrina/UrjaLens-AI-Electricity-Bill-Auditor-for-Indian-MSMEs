@@ -13,8 +13,8 @@ test('demo reproduces its stated energy difference and the other charges', () =>
 });
 
 test('reconciles MSEDCL public example using its billed kVAh and kVA', () => {
-  const audit = auditBill({ ...demoBill, start: '2026-04-01', end: '2026-04-29',
-    units: '4068', demand: '23', energyCharge: '31160.88', wheelingCharge: '6183.36', demandCharge: '9660' });
+  const audit = auditBill({ ...demoBill, start: '2026-11-01', end: '2026-11-30',
+    units: '19316', demand: '68', energyCharge: '147960.56', wheelingCharge: '29360.32', demandCharge: '28560' });
   assert.equal(audit.flagged, 0);
 });
 
@@ -55,4 +55,12 @@ test('models only reconciled slots and feasible amounts', () => {
   assert.ok(scenarioBasis({ ...demoBill, night: '' }, 4200000).reason);
   assert.ok(scenarioBasis(demoBill, 4201001).reason);
   assert.ok(scenarioBasis({ ...demoBill, end: '2026-10-01' }, 4200000).reason);
+});
+
+test('rounds a large ToD scenario accurately just below a half-paise', () => {
+  const basis = {
+    quantitiesMilli: [0, 0, 0, 10_000_000_000],
+    rateTenThousandths: { daytime: -999999, peak: 1000000 },
+  };
+  assert.equal(estimateShift(basis, '9999950.001').savingPaise, 199998900020);
 });

@@ -13,7 +13,7 @@ export const slots = [
 export function scaled(value, decimals, { signed = false, limit = inputLimit } = {}) {
   const text = String(value ?? '').trim().replace(/−/g, '-');
   const negative = text.startsWith('-');
-  const magnitude = text.replace(signed ? /^[+-]/ : /^$/, '');
+  const magnitude = signed ? text.replace(/^[+-]/, '') : text;
   if (!grouping.test(magnitude)) return null;
   const [whole, fraction = ''] = magnitude.replaceAll(',', '').split('.');
   if (fraction.length > decimals) return null;
@@ -28,13 +28,15 @@ function calendarDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-function roundPaise(numerator, denominator) {
-  const magnitude = Math.floor((Math.abs(numerator) + denominator / 2) / denominator);
-  return numerator < 0 && magnitude ? -magnitude : magnitude;
+function multiplyAndRound(quantity, rate, denominator) {
+  const divisor = BigInt(denominator);
+  const product = BigInt(quantity) * BigInt(Math.abs(rate));
+  const magnitude = Number((product + divisor / 2n) / divisor);
+  return rate < 0 && magnitude ? -magnitude : magnitude;
 }
 
 function compare(key, label, quantityMilli, quantityUnit, ratePaise, billedPaise) {
-  const expectedPaise = roundPaise(quantityMilli * ratePaise, 1000);
+  const expectedPaise = multiplyAndRound(quantityMilli, ratePaise, 1000);
   const variancePaise = billedPaise - expectedPaise;
   let status = 'match';
   if (variancePaise > tolerancePaise) status = 'above';
@@ -115,5 +117,6 @@ export function estimateShift(basis, quantity) {
     return { reason: 'Enter an amount from zero up to the billed peak usage.' };
   }
   const spreadTenThousandths = basis.rateTenThousandths.peak - basis.rateTenThousandths.daytime;
-  return { shiftedMilli, spreadTenThousandths, savingPaise: roundPaise(shiftedMilli * spreadTenThousandths, 100000) };
+  const savingPaise = multiplyAndRound(shiftedMilli, spreadTenThousandths, 100000);
+  return { shiftedMilli, spreadTenThousandths, savingPaise };
 }
