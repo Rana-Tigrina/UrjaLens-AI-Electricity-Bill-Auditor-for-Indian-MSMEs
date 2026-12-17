@@ -2,7 +2,7 @@
 
 ## 1. Problem and audience
 
-A small workshop receives a monthly electricity bill with energy, wheeling, demand and time-of-day charges. The owner sees a payable amount; the accounts lead needs to know which lines can be reconciled and what to ask the utility when a line differs. The operations lead needs a rough, reproducible estimate before investigating a change in shift timing.
+A small workshop receives a monthly electricity bill with energy, wheeling, demand and time-of-day charges. The owner sees a payable amount. The accounts lead needs to know which lines can be reconciled and what to ask the utility when a line differs. The operations lead needs a rough, reproducible estimate before investigating a change in shift timing.
 
 This is a portfolio release built around that workflow. Initial validation uses public utility references and synthetic bills. User interviews, adoption and realised savings are future measurements.
 

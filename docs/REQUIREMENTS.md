@@ -2,9 +2,9 @@
 
 ## R1. Tariff eligibility and authority
 
-The first version represents the FY 2026–27 MSEDCL LT V Industry above 20 kW row for a general industrial connection. Use the distinct component rates from [MERC Case 75 of 2025, 25 March 2026, p. 95](https://www.mahadiscom.in/wp-content/uploads/2026/12/Rates-Order_75-of-2025_25032026.pdf#page=2): energy ₹7.66/kVAh, wheeling ₹1.52/kVAh, demand ₹420/kVA/month. The displayed aggregate in that table is rounded from underlying figures. Use the separately published component rates individually, as on the [utility's public example](https://www.mahadiscom.in/wp-content/uploads/2026/12/ltip-2612-for-web.pdf#page=2).
+The first version represents the FY 2026–27 MSEDCL LT V Industry above 20 kW row for a general industrial connection. Use the distinct component rates from [MERC Case 75 of 2025, 25 March 2026, p. 95](https://www.mahadiscom.in/wp-content/uploads/2026/12/Rates-Order_75-of-2025_25032026.pdf#page=2). Energy is ₹7.66/kVAh, wheeling is ₹1.52/kVAh and demand is ₹420/kVA/month. The displayed aggregate in that table is rounded from underlying figures. Use the separately published component rates individually, as on the [utility's public example](https://www.mahadiscom.in/wp-content/uploads/2026/12/ltip-2612-for-web.pdf#page=2).
 
-Require the utility, category and kVAh basis to be confirmed. Require valid, ordered calendar dates in the same tariff version; the start is the first billed day and the end is inclusive. Restrict the first release to ordinary whole monthly cycles as confirmed by the reviewer. Coverage excludes mixed use, metering arrangements or tariff exceptions requiring their own rules.
+Require the utility, category and kVAh basis to be confirmed. Require valid, ordered calendar dates in the same tariff version. The start is the first billed day and the end is inclusive. Restrict the first release to ordinary whole monthly cycles as confirmed by the reviewer. Coverage excludes mixed use, metering arrangements or tariff exceptions requiring their own rules.
 
 The rate record has an ID, effective range, scope, unit rates and source metadata. Review regulatory amendments before adding or extending a version.
 
@@ -12,11 +12,11 @@ The rate record has an ID, effective range, scope, unit rates and source metadat
 
 | Field | Unit and rules |
 | --- | --- |
-| Utility, category, unit, eligibility | Explicit structured selections; reviewer confirms ordinary monthly cycle and no special arrangements |
-| Supply load | Positive kW above 20; reviewer verifies the applicable load basis from the bill |
+| Utility, category, unit, eligibility | Explicit structured selections. The reviewer confirms ordinary monthly cycle and no special arrangements |
+| Supply load | Positive kW above 20. The reviewer verifies the applicable load basis from the bill |
 | Service period | Calendar dates in ISO format, editable using date controls |
 | Billed units, billed demand | Nonnegative kVAh and kVA, respectively, up to three decimal places |
-| Printed base energy, wheeling, demand | Nonnegative INR, up to two decimal places; individual line totals |
+| Printed base energy, wheeling, demand | Individual line totals in nonnegative INR, up to two decimal places |
 | Optional ToD inputs | Four nonnegative kVAh quantities. Signed daytime and evening INR/kVAh rates to four decimal places |
 | Provenance | Accepted value, origin (demo, document or reviewer), candidate and its page/line evidence when available |
 
